@@ -13,13 +13,35 @@ const repeatedWords = [
   "matter"
 ];
 
-function howManyTimes() {}
+function howManyTimes(wordsArray, word) {
+  let count = 0;
+  for (let i = 0; i < wordsArray.length; i++) {
+    if (wordsArray[i] === word) {
+      count = count + 1;
+    }
+  }
+  return count;
+}
+
+console.log(howManyTimes(repeatedWords, "matter"));
 
 
 
 
 // Iteration 2 | Number Sequence
-function createSequence() {}
+function createSequence(n) {
+  let sequence = [];
+  if (n === 0) {
+    return sequence;
+  }
+
+  for (let i = 0; i <= n; i++) {
+    sequence.push(i);
+  }
+  return sequence;
+}
+
+console.log(createSequence(7));
 
 
 
@@ -27,7 +49,15 @@ function createSequence() {}
 // Iteration 3 | Multiply for Each
 const numbers = [1, 2, 5, 10, 13, 50];
 
-function multiplyBy() {}
+function multiplyBy(numbersArray, multiplier) {
+  let result = [];
+  numbersArray.forEach(function (number) {
+    result.push(number * multiplier);
+  });
+  return result;
+}
+
+console.log(multiplyBy(numbers, 3));
 
 
 
@@ -36,7 +66,21 @@ function multiplyBy() {}
 const original = ["cat", "dog", "fish", "bird", "cat", "fish"];
 const toRemove = ["cat", "dog"];
 
-function filterOut() {}
+function filterOut(originalArray, toRemoveArray) {
+  if (originalArray.length === 0) {
+    return null;
+  }
+
+  let filtered = [];
+  for (let i = 0; i < originalArray.length; i++) {
+    if (toRemoveArray.includes(originalArray[i]) === false) {
+      filtered.push(originalArray[i]);
+    }
+  }
+  return filtered;
+}
+
+console.log(filterOut(original, toRemove));
 
 
 
@@ -56,7 +100,21 @@ const duplicateWords = [
   "bring"
 ];
 
-function uniquifyArray() {}
+function uniquifyArray(wordsArray) {
+  if (wordsArray.length === 0) {
+    return null;
+  }
+
+  let uniqueWords = [];
+  for (let i = 0; i < wordsArray.length; i++) {
+    if (uniqueWords.includes(wordsArray[i]) === false) {
+      uniqueWords.push(wordsArray[i]);
+    }
+  }
+  return uniqueWords;
+}
+
+console.log(uniquifyArray(duplicateWords));
 
 
 
