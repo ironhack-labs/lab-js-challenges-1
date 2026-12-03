@@ -13,13 +13,36 @@ const repeatedWords = [
   "matter"
 ];
 
-function howManyTimes() {}
+function howManyTimes(wordsArr, searchWord) {
+
+  if(wordsArr.length === 0 ){
+    return 0;
+  }
+  let repeatCount = 0 ; 
+  wordsArr.forEach(word => {
+    if (word === searchWord){
+      repeatCount++;
+    }
+  });
+  return repeatCount;
+}
 
 
 
 
 // Iteration 2 | Number Sequence
-function createSequence() {}
+function createSequence(number) {
+
+   
+  if (number === 0) return [];
+  let sequenceArr = [];
+  for (let i = 0 ; i <= number ; i++){
+
+    sequenceArr.push(i);
+
+  }
+  return sequenceArr;
+}
 
 
 
@@ -27,7 +50,19 @@ function createSequence() {}
 // Iteration 3 | Multiply for Each
 const numbers = [1, 2, 5, 10, 13, 50];
 
-function multiplyBy() {}
+function multiplyBy(numbersArr, multiplier) {
+
+  if (numbersArr.length === 0){
+    return [];
+  }
+
+  let multipliedArr = []
+  numbersArr.forEach(num => {
+    multipliedArr.push(num * multiplier);
+  });
+
+  return multipliedArr;
+}
 
 
 
@@ -36,7 +71,21 @@ function multiplyBy() {}
 const original = ["cat", "dog", "fish", "bird", "cat", "fish"];
 const toRemove = ["cat", "dog"];
 
-function filterOut() {}
+function filterOut(originalArr, toRemoveArr) {
+
+  if(originalArr.length === 0) return null;
+
+  if(toRemoveArr.length === 0) return originalArr;
+
+  let filteredArr = []
+
+  originalArr.forEach(element =>{
+    if (!toRemoveArr.includes(element)){
+      filteredArr.push(element);
+    }
+  })
+  return filteredArr;
+}
 
 
 
@@ -56,8 +105,28 @@ const duplicateWords = [
   "bring"
 ];
 
-function uniquifyArray() {}
+function uniquifyArray(wordsArr) {
+   
+    if(wordsArr.length === 0) return null ;
 
+    let uniqueArr = [];
+
+    for(let i =0 ; i < wordsArr.length ; i++){
+
+      if (uniqueArr.includes(wordsArr[i])){
+        wordsArr.splice(i, 1);
+        i--;
+      }
+      else{
+        uniqueArr.push(wordsArr[i]);        
+      }
+
+    }
+
+    return wordsArr;
+}
+
+console.log(uniquifyArray(duplicateWords));
 
 
 
@@ -85,4 +154,27 @@ const matrix = [
   [1, 70, 54, 71, 83, 51, 54, 69, 16, 92, 33, 48, 61, 43, 52, 1, 89, 19, 67, 48]
 ];
 
-function greatestProduct() {}
+function greatestProduct(matrixArr) {
+
+  let greatestProduct = 0 ;
+  // i is row => horizontally
+  for (let i = 0 ; i < matrixArr.length ; i++){
+  // j is col => vertically
+    for(let j = 0 ; j < matrixArr[i].length ; j++){
+
+      if(j + 3 < matrixArr[i].length){
+        let result = matrixArr[i][j] * matrixArr[i][j + 1] * matrixArr[i][j + 2] * matrixArr[i][j + 3];
+
+        if(result > greatestProduct) greatestProduct = result;
+      }
+
+      if (i + 3 < matrixArr.length){
+
+        let result = matrixArr[i][j] * matrixArr[i + 1][j] * matrixArr[i + 2][j] * matrixArr[i + 3][j ];
+        if(result > greatestProduct) greatestProduct = result; 
+      }
+
+    }
+  }
+  return greatestProduct;
+}
