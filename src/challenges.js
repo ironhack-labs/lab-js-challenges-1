@@ -123,17 +123,6 @@ function uniquifyArray(wordsArr) {
 
     }
 
-/*     wordsArr.forEach(element => {
-      if (uniqueArr.includes(element)){
-
-        wordsArr.splice(wordsArr.indexOf(element), 1);
-
-      }
-      else{
-        uniqueArr.push(element);
-      }
-    }); */
-
     return wordsArr;
 }
 
@@ -165,4 +154,27 @@ const matrix = [
   [1, 70, 54, 71, 83, 51, 54, 69, 16, 92, 33, 48, 61, 43, 52, 1, 89, 19, 67, 48]
 ];
 
-function greatestProduct() {}
+function greatestProduct(matrixArr) {
+
+  let greatestProduct = 0 ;
+  // i is row => horizontally
+  for (let i = 0 ; i < matrixArr.length ; i++){
+  // j is col => vertically
+    for(let j = 0 ; j < matrixArr[i].length ; j++){
+
+      if(j + 3 < matrixArr[j].length){
+        let result = matrixArr[i][j] * matrixArr[i][j + 1] * matrixArr[i][j + 2] * matrixArr[i][j + 3];
+
+        if(result > greatestProduct) greatestProduct = result;
+      }
+
+      if (i + 3 < matrixArr.length){
+
+        let result = matrixArr[i][j] * matrixArr[i + 1][j] * matrixArr[i + 2][j] * matrixArr[i][j + 3];
+        if(result > greatestProduct) greatestProduct = result; 
+      }
+
+    }
+  }
+  return greatestProduct;
+}
