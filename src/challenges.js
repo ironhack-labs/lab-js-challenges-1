@@ -31,7 +31,18 @@ function howManyTimes(wordsArr, searchWord) {
 
 
 // Iteration 2 | Number Sequence
-function createSequence() {}
+function createSequence(number) {
+
+   
+  if (number === 0) return [];
+  let sequenceArr = [];
+  for (let i = 0 ; i <= number ; i++){
+
+    sequenceArr.push(i);
+
+  }
+  return sequenceArr;
+}
 
 
 
