@@ -162,7 +162,7 @@ function greatestProduct(matrixArr) {
   // j is col => vertically
     for(let j = 0 ; j < matrixArr[i].length ; j++){
 
-      if(j + 3 < matrixArr[j].length){
+      if(j + 3 < matrixArr[i].length){
         let result = matrixArr[i][j] * matrixArr[i][j + 1] * matrixArr[i][j + 2] * matrixArr[i][j + 3];
 
         if(result > greatestProduct) greatestProduct = result;
