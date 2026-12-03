@@ -13,7 +13,19 @@ const repeatedWords = [
   "matter"
 ];
 
-function howManyTimes() {}
+function howManyTimes(wordsArr, searchWord) {
+
+  if(wordsArr.length === 0 ){
+    return 0;
+  }
+  let repeatCount = 0 ; 
+  wordsArr.forEach(word => {
+    if (word === searchWord){
+      repeatCount++;
+    }
+  });
+  return repeatCount;
+}
 
 
 
