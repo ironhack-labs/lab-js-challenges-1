@@ -105,8 +105,39 @@ const duplicateWords = [
   "bring"
 ];
 
-function uniquifyArray() {}
+function uniquifyArray(wordsArr) {
+   
+    if(wordsArr.length === 0) return null ;
 
+    let uniqueArr = [];
+
+    for(let i =0 ; i < wordsArr.length ; i++){
+
+      if (uniqueArr.includes(wordsArr[i])){
+        wordsArr.splice(i, 1);
+        i--;
+      }
+      else{
+        uniqueArr.push(wordsArr[i]);        
+      }
+
+    }
+
+/*     wordsArr.forEach(element => {
+      if (uniqueArr.includes(element)){
+
+        wordsArr.splice(wordsArr.indexOf(element), 1);
+
+      }
+      else{
+        uniqueArr.push(element);
+      }
+    }); */
+
+    return wordsArr;
+}
+
+console.log(uniquifyArray(duplicateWords));
 
 
 
