@@ -71,7 +71,21 @@ function multiplyBy(numbersArr, multiplier) {
 const original = ["cat", "dog", "fish", "bird", "cat", "fish"];
 const toRemove = ["cat", "dog"];
 
-function filterOut() {}
+function filterOut(originalArr, toRemoveArr) {
+
+  if(originalArr.length === 0) return null;
+
+  if(toRemoveArr.length === 0) return originalArr;
+
+  let filteredArr = []
+
+  originalArr.forEach(element =>{
+    if (!toRemoveArr.includes(element)){
+      filteredArr.push(element);
+    }
+  })
+  return filteredArr;
+}
 
 
 
