@@ -170,7 +170,7 @@ function greatestProduct(matrixArr) {
 
       if (i + 3 < matrixArr.length){
 
-        let result = matrixArr[i][j] * matrixArr[i + 1][j] * matrixArr[i + 2][j] * matrixArr[i][j + 3];
+        let result = matrixArr[i][j] * matrixArr[i + 1][j] * matrixArr[i + 2][j] * matrixArr[i + 3][j ];
         if(result > greatestProduct) greatestProduct = result; 
       }
 
