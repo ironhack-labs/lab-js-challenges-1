@@ -50,7 +50,19 @@ function createSequence(number) {
 // Iteration 3 | Multiply for Each
 const numbers = [1, 2, 5, 10, 13, 50];
 
-function multiplyBy() {}
+function multiplyBy(numbersArr, multiplier) {
+
+  if (numbersArr.length === 0){
+    return [];
+  }
+
+  let multipliedArr = []
+  numbersArr.forEach(num => {
+    multipliedArr.push(num * multiplier);
+  });
+
+  return multipliedArr;
+}
 
 
 
