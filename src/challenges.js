@@ -13,22 +13,52 @@ const repeatedWords = [
   "matter"
 ];
 
-function howManyTimes() {}
+function howManyTimes(words, word) {
+  let wordCount = 0
+  for (let i = 0; i <= words.length-1; i++) {
+    if (words[i] === word)
+    {wordCount += 1}
+}
+return wordCount
+}
 
-
+console.log(howManyTimes(repeatedWords, "matter"))  //console.log(`The words ${word} exist's in the array exactly ${wordCount} times`)
 
 
 // Iteration 2 | Number Sequence
-function createSequence() {}
-
+function createSequence(n) {
+  if (n === 0) {
+    return []
+  }
+  else {
+  let sequence = []
+  for (let i = 0; i<=n; i++) {
+    sequence.push(i)
+  }
+  return sequence
+} 
+}
+console.log(createSequence(67))
+ 
 
 
 
 // Iteration 3 | Multiply for Each
 const numbers = [1, 2, 5, 10, 13, 50];
 
-function multiplyBy() {}
+function multiplyBy(numbers, multiplyer) {
+  let resultArray = []
+  numbers.forEach(numbers => {resultArray.push(numbers*multiplyer)})
+  return resultArray
+  }
+console.log(multiplyBy(numbers, 3))
 
+// function countVisits(items) {
+//   let count = 0;
+//   items.forEach(function (item) {
+//     count = count + 1;
+//   });
+//   return count;
 
 
 
@@ -36,7 +66,22 @@ function multiplyBy() {}
 const original = ["cat", "dog", "fish", "bird", "cat", "fish"];
 const toRemove = ["cat", "dog"];
 
-function filterOut() {}
+function filterOut(OG,toBeFilteredFor) {
+  let filteredArray = []
+  if (OG.length === 0) {
+    return null;
+  }
+  else {
+  OG.forEach((word) => {
+    if (!toBeFilteredFor.includes(word)) {
+      filteredArray.push(word);
+    }
+  });
+  return filteredArray
+}
+}
+
+console.log(filterOut(original, toRemove));
 
 
 
@@ -56,8 +101,18 @@ const duplicateWords = [
   "bring"
 ];
 
-function uniquifyArray() {}
+function uniquifyArray(wordArray) {
+  if (wordArray.length === 0) {
+    return null;
+  }
+  else {
+    return wordArray.filter((item, index) => {
+      return wordArray.indexOf(item) === index;
+    });
+}
+}
 
+console.log(uniquifyArray(duplicateWords));
 
 
 
@@ -85,4 +140,4 @@ const matrix = [
   [1, 70, 54, 71, 83, 51, 54, 69, 16, 92, 33, 48, 61, 43, 52, 1, 89, 19, 67, 48]
 ];
 
-function greatestProduct() {}
+//function greatestProduct() {}
